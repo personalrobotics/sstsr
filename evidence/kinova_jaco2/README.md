@@ -78,3 +78,32 @@ shasum -a 256 envelop.json grasp_hold.json
   fingers at the support). On ADA's arm, the fingertip grasps are lost after a lift and the
   enveloping ones held (#204); the hand alone does not reproduce that, and the roll-in is
   the property this file shows.
+
+## Under MuJoCo 4.0.1 (#216)
+
+[`mujoco-4.0.1/`](mujoco-4.0.1/) holds the four files from the same tools, inputs and commands,
+with `--with mujoco==4.0.1` in place of 3.14.0. They ran on sstsr `79b5136`, on macOS arm64,
+Python 3.14.7, NumPy 2.3.2. The same run under 3.14.0 reproduced all four files above byte for
+byte.
+
+| file | sha256 |
+|---|---|
+| `mujoco-4.0.1/finger_reach.json` | `ce55fb867879c87f28ffd268ee0a1b60288c749207e637c2a53dc6f819552eb8` |
+| `mujoco-4.0.1/grasp_closure.json` | `3e56c195241ad74ec13a905f0876a537b09f16f24971f6167f21f4429308b8e0` |
+| `mujoco-4.0.1/envelop.json` | `9cc74ab37f20fc9455b293f66cbb1bb792f0bd28afa49a7c51ff6fb85c4a34b4` (unchanged) |
+| `mujoco-4.0.1/grasp_hold.json` | `9644ac2c14faef27a33d409d9718cd41b4170ef4e5e478656cf7128bf3f1f28a` |
+
+No declared constant changes:
+
+- **`envelop.json` is byte-identical**, so `ENVELOPING_DIAMETERS` stands as measured.
+- **`finger_reach.json`:** the reach at each level moves by up to 0.8 mm. `CLOSED_REACH`'s
+  linear interpolation is still within 0.1 mm of every measured level, by at most 0.071 mm.
+  The open row and the fingertips meeting are unchanged at 0.1 mm.
+- **`grasp_closure.json`:** still `"failed": 0` of `"poses": 138`. Closed reaches move by at
+  most 0.3 mm.
+- **`grasp_hold.json`:** on ADA's 40 mm cylinder, the held fingertip grasps turn it
+  0.30–0.53 rad and pull it 2.9–19.8 mm, and the enveloping grasp turns it 0.04 rad and pulls
+  it 1.0–2.1 mm. Under 3.14.0 the figures were 0.31–0.52 rad and 2.8–19.8 mm, and 0.04 rad and
+  1.0–2.2 mm. `held` is the same count for every cylinder and family, and only each height
+  band's low end fails, as before. Some poses' `slip_mm` differ by several millimetres, but
+  this file does not claim slip.

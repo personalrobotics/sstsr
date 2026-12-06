@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **The JACO2's evidence re-run under MuJoCo 4.0.1** (#216): `evidence/kinova_jaco2/mujoco-4.0.1/`.
+  No declared constant changes. `envelop.json` is byte-identical, and `CLOSED_REACH` still
+  interpolates every measured level within 0.1 mm. The Robotiq 2F-85's `CLOSED_REACH` measures
+  the same to 1e-13 m. The 2F-140's still fits every level within 0.1 mm on geodude_assets
+  9b53f79, the model geodude runs.
+
 ## [4.5.0] — 2026-11
 
 A hand that wraps what it closes on can declare the cylinders it envelops, and its side
